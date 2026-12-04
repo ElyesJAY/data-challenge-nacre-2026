@@ -1,0 +1,66 @@
+# ============================================================
+#  DONNÉES CONFIDENTIELLES : NE JAMAIS COMMITER
+#  (règlement : les données ne peuvent pas être distribuées)
+# ============================================================
+DataChallenge_Nacre/
+DataChallenge*/
+data/
+*.zip
+
+# Images et vidéos (brutes ou dérivées)
+*.tif
+*.tiff
+*.TIF
+*.TIFF
+*.jpg
+*.jpeg
+*.JPG
+*.png
+!results/figures/*.png
+*.mp4
+
+# Fichiers de description du dataset (où qu'ils soient)
+dataset_nacre_*.csv
+dictionnaire.csv
+*.xlsx
+Sujet*.pdf
+
+# Caches et features calculées (lourdes, et dérivées des données)
+cache/
+features/
+*.npz
+*.npy
+*.parquet
+*.pkl
+
+# Modèles lourds (garder seulement les petits classifieurs finaux)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Mesure énergétique (CodeCarbon)
+emissions.csv
+.codecarbon*
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Gradio
+.gradio/
+flagged/
+
+# Secrets
+.env
+*.key
+
+# Système / éditeurs
+.DS_Store
+.vscode/
+.idea/
+.claude/

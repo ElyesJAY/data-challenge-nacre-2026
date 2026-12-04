@@ -1,0 +1,32 @@
+# Calcul et données
+numpy
+pandas
+scipy
+
+# Images
+opencv-python-headless
+scikit-image
+pillow
+
+# Deep learning (DINOv2 gelé)
+torch
+torchvision
+timm
+
+# Classification, clustering
+scikit-learn
+umap-learn
+joblib
+
+# Visualisation
+matplotlib
+seaborn
+
+# Mesure énergétique
+codecarbon
+
+# Application de démonstration
+gradio
+
+# Utilitaires
+tqdm
