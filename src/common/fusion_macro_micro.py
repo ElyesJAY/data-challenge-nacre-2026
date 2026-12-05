@@ -18,7 +18,7 @@ ind6 n'est utilisé pour ajuster aucune étape.
 Prérequis : features micro (src.micro.features_colornorm_patches), micro_jury.csv (src.micro.predict),
 classify_macro et predict_macro déjà lancés.
 
-    python -m src.macro.fusion_macro_micro
+    python -m src.common.fusion_macro_micro
 """
 from __future__ import annotations
 
