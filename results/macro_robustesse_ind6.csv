@@ -1,0 +1,18 @@
+,reference,sans_90
+plus_proche_signature,4,4
+plus_proche_angulaire,5,5
+plus_proche_dinov2,5,5
+hors_domaine_signature,True,True
+hors_domaine_angulaire,False,False
+hors_domaine_dinov2,False,False
+votes_blocs_signature,"{4: 3, 5: 1}","{4: 3, 5: 1}"
+votes_blocs_angulaire,"{5: 3, 4: 1}","{5: 3, 4: 1}"
+votes_blocs_dinov2,{5: 4},{5: 4}
+configs_gasteropode,33,32
+configs_bivalve,0,0
+configs_egalite,3,4
+p_bivalve_median,0.3103533833203421,0.3320871582080781
+classif_meilleur_score,4,4
+classif_score_moyen,1.5833333333333333,1.5833333333333333
+classif_meilleur_p_corrige,0.8,0.8
+classif_rang_vraie_partition_moyen,5.75,6.0

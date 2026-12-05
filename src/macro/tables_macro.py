@@ -25,6 +25,7 @@ import config  # noqa: E402
 
 F = config.FEATURES_DIR
 SIG_COLS = ["lnY_rel", "sat_p90", "frac_colore", "u_moy", "v_moy"]
+DINO_COUV_MIN = 0.90   # part minimale de nacre dans une imagette DINOv2 (voir dinov2_table)
 
 
 def signature_table(angles: list[int] | None = None) -> pd.DataFrame:
@@ -47,13 +48,29 @@ def texture_table() -> pd.DataFrame:
     return t.drop(columns=["angle"]).groupby(["individu", "bloc"]).mean()
 
 
-def dinov2_table(angles: list[int] | None = None) -> pd.DataFrame:
+def patch_coverage(meta: pd.DataFrame, patch: int = 64) -> np.ndarray:
+    """Part de nacre (masque) dans chaque imagette DINOv2."""
+    import cv2
+    masks = {i: cv2.imread(str(config.CACHE_DIR / "macro" / f"mask_ind{i}.png"), 0) > 0
+             for i in meta["individu"].unique()}
+    return np.array([masks[i][y:y + patch, x:x + patch].mean()
+                     for i, y, x in zip(meta["individu"], meta["y"], meta["x"])])
+
+
+def dinov2_table(angles: list[int] | None = None, couverture_min: float | None = DINO_COUV_MIN) -> pd.DataFrame:
+    """Audit : avec les imagettes à 60 % de nacre, la 1re composante ACP corrélait à 0.71 avec la part
+    de nacre (DINOv2 « voyait » le bord noir du masque, surtout pour ind3/ind4, petites coquilles).
+    On ne garde que les imagettes à >= DINO_COUV_MIN de nacre. Conséquence : ind4 n'a plus qu'UNE
+    position d'imagette (bloc b3) -> DINOv2 décrit très mal ind4, à dire au jury."""
     z = np.load(F / "macro_dinov2_patches.npz", allow_pickle=True)
-    meta = pd.DataFrame({k: z[k] for k in ["individu", "angle", "bloc"]})
+    meta = pd.DataFrame({k: z[k] for k in ["individu", "angle", "bloc", "y", "x"]})
     X = z["X"]
+    keep = np.ones(len(meta), bool)
     if angles is not None:
-        keep = meta["angle"].isin(angles).values
-        X, meta = X[keep], meta[keep]
+        keep &= meta["angle"].isin(angles).values
+    if couverture_min is not None:
+        keep &= patch_coverage(meta) >= couverture_min
+    X, meta = X[keep], meta[keep]
     df = pd.DataFrame(X, index=pd.MultiIndex.from_frame(meta[["individu", "bloc"]]))
     blocs = df.groupby(level=["individu", "bloc"]).mean()
     tout = df.groupby(level="individu").mean()
@@ -63,8 +80,10 @@ def dinov2_table(angles: list[int] | None = None) -> pd.DataFrame:
     return out
 
 
-def all_tables(angles: list[int] | None = None) -> dict[str, pd.DataFrame]:
-    tabs = {"signature": signature_table(angles), "angulaire": angular_table(),
+def all_tables(angles: list[int] | None = None, angulaire: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
+    """angulaire : table angulaire recalculée sur un sous-ensemble d'angles (test de robustesse)."""
+    tabs = {"signature": signature_table(angles),
+            "angulaire": angular_table() if angulaire is None else angulaire,
             "texture": texture_table(), "dinov2": dinov2_table(angles)}
     return {k: v.astype(float) for k, v in tabs.items()}
 

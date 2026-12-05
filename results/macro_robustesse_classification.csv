@@ -1,0 +1,39 @@
+,reference,reference,sans_90,sans_90
+,bien_classes_sur_5,p_corrige_max,bien_classes_sur_5,p_corrige_max
+config,,,,
+angulaire | centroide,3,1.0,3,1.0
+angulaire | knn_1,1,1.0,1,1.0
+angulaire | logreg_L2,3,1.0,3,1.0
+angulaire | svm_lin,3,1.0,3,1.0
+angulaire | svm_rbf,1,1.0,2,1.0
+angulaire | rf,1,1.0,1,1.0
+signature | centroide,3,1.0,2,1.0
+signature | knn_1,1,1.0,2,1.0
+signature | logreg_L2,3,1.0,3,1.0
+signature | svm_lin,4,0.8,4,0.8
+signature | svm_rbf,2,1.0,2,1.0
+signature | rf,0,1.0,1,1.0
+texture | centroide,2,1.0,2,1.0
+texture | knn_1,1,1.0,1,1.0
+texture | logreg_L2,2,1.0,2,1.0
+texture | svm_lin,3,1.0,3,1.0
+texture | svm_rbf,2,1.0,2,1.0
+texture | rf,2,1.0,2,1.0
+irisation_sel | centroide,2,1.0,2,1.0
+irisation_sel | knn_1,3,1.0,3,1.0
+irisation_sel | logreg_L2,2,1.0,2,1.0
+irisation_sel | svm_lin,2,1.0,2,1.0
+irisation_sel | svm_rbf,2,1.0,2,1.0
+irisation_sel | rf,0,1.0,0,1.0
+dinov2_pca | centroide,1,1.0,0,1.0
+dinov2_pca | knn_1,2,1.0,2,1.0
+dinov2_pca | logreg_L2,0,1.0,0,1.0
+dinov2_pca | svm_lin,0,1.0,0,1.0
+dinov2_pca | svm_rbf,1,1.0,1,1.0
+dinov2_pca | rf,0,1.0,0,1.0
+combi_iris_dino | centroide,1,1.0,0,1.0
+combi_iris_dino | knn_1,2,1.0,2,1.0
+combi_iris_dino | logreg_L2,0,1.0,0,1.0
+combi_iris_dino | svm_lin,0,1.0,0,1.0
+combi_iris_dino | svm_rbf,1,1.0,1,1.0
+combi_iris_dino | rf,1,1.0,1,1.0

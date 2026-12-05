@@ -132,10 +132,19 @@ def analyse_subsets(px: dict):
             for s in cands:
                 inner = [reid_accuracy(feats[s], [x for x in inner_blocks if x != ib], [ib]) for ib in inner_blocks]
                 scores.append(np.nanmean(inner))
-            best = cands[int(np.nanargmax(scores))]
-            acc = reid_accuracy(feats[best], inner_blocks, [outer])
-            nested.append(dict(k=k, pli=outer, angles_choisis=",".join(map(str, best)),
-                               precision_interne=max(scores), precision_externe=acc))
+            # Audit : le score interne est grossier (pas de 1/15) -> souvent 3 à 13 sous-ensembles
+            # ex aequo. np.argmax prenait le 1er dans l'ordre lexicographique, donc favorisait 0°.
+            # On évalue TOUS les ex aequo et on moyenne : espérance d'un départage au hasard.
+            scores = np.array(scores)
+            tied = [cands[i] for i in np.flatnonzero(scores >= np.nanmax(scores) - 1e-12)]
+            accs = [reid_accuracy(feats[s], inner_blocks, [outer]) for s in tied]
+            freq = {a: np.mean([a in s for s in tied]) for a in ANGLES}
+            nested.append(dict(k=k, pli=outer, n_ex_aequo=len(tied),
+                               angles_choisis=" / ".join(",".join(map(str, s)) for s in tied[:4])
+                               + (" / ..." if len(tied) > 4 else ""),
+                               angles_frequents=",".join(str(a) for a, f in freq.items() if f >= 0.5),
+                               precision_interne=float(np.nanmax(scores)),
+                               precision_externe=float(np.nanmean(accs))))
     full = tuple(ANGLES)
     ref = [reid_accuracy(feats[full], [x for x in range(4) if x != b], [b]) for b in range(4)]
     return desc, pd.DataFrame(nested), float(np.mean(ref))
@@ -191,7 +200,8 @@ def main() -> None:
     print(f"\nRéférence 10 angles : reconnaissance de l'individu = {ref:.0%} (hasard 20 %)")
     print("\n=== Sélection IMBRIQUÉE (choix sur 3 blocs, test sur le 4e) ===")
     agg = nested.groupby("k").agg(precision_externe=("precision_externe", "mean"),
-                                  choix=("angles_choisis", lambda s: " | ".join(s)))
+                                  ex_aequo=("n_ex_aequo", "mean"),
+                                  angles_frequents=("angles_frequents", lambda s: " | ".join(s)))
     print(agg.round(3).to_string())
     print("\n=== Meilleurs sous-ensembles (descriptif, NON imbriqué : optimiste) ===")
     for k in (2, 3, 4):
