@@ -1,14 +1,11 @@
-"""Étape 2 — Préparation des images micro.
+"""
 
-Pour chaque image micro (train + jury) :
+Pour chaque image micro (pour le datasett de train + jury) :
   1. recadrage de la bande centrale (lignes 80 à 1200) pour supprimer
      la date (en haut), l'objectif et l'échelle (en bas) ;
   2. réduction à 1024 px de large ;
   3. sauvegarde en PNG dans cache/micro/<split>/<individu>/ ;
   4. calcul d'un score de netteté (variance du laplacien) et de la couleur moyenne.
-
-Produit aussi l'index cache/micro/index_micro.csv (une ligne par image).
-⚠️ cache/ est ignoré par Git : il contient des données dérivées du dataset.
 
 Lancement (depuis la racine du projet) :
     python -m src.micro.preprocess
@@ -30,6 +27,33 @@ CACHE = config.CACHE_DIR / "micro"
 TAXO = ["classe", "ordre", "famille", "genre", "espece"]
 ZONE_RE = re.compile(r"_(\d+)_200x(\d+)\.tif$", re.IGNORECASE)
 
+# Correction confirmée par les organisateurs (Discord, 05/12) : les images micro de
+# lot20_ind3 font partie de l'ENTRAÎNEMENT, mais elles ne figurent que dans le CSV jury
+# (sans étiquette). On les passe en entraînement avec la taxonomie de ses lignes macro
+# du CSV d'entraînement (Gasteropode > Trochida > Trochidae > Monodonta).
+MOVED_TO_TRAIN = ["lot20_ind3"]
+
+
+def taxonomy_from_train_csv() -> pd.DataFrame:
+    """Taxonomie de chaque coquillage d'après TOUTES les lignes du CSV d'entraînement (micro + macro)."""
+    t = pd.read_csv(config.TRAIN_CSV, dtype=str)
+    t["individu_id"] = [f"lot{int(l):02d}_ind{i}" for l, i in zip(t["lot"], t["individu"])]
+    return t.drop_duplicates("individu_id").set_index("individu_id")[TAXO]
+
+
+def apply_corrections(df: pd.DataFrame) -> pd.DataFrame:
+    taxo = taxonomy_from_train_csv()
+    for ind in MOVED_TO_TRAIN:
+        rows = df["individu_id"] == ind
+        if not rows.any() or ind not in taxo.index:
+            continue
+        df.loc[rows, "split"] = "train"
+        for c in TAXO:
+            df.loc[rows, c] = taxo.loc[ind, c]
+        print(f"ℹ️  {ind} : {rows.sum()} images micro passées du jury à l'entraînement "
+              f"({' > '.join(str(taxo.loc[ind, c]) for c in TAXO[:4])})")
+    return df
+
 
 def load_index() -> pd.DataFrame:
     frames = []
@@ -49,9 +73,11 @@ def load_index() -> pd.DataFrame:
     df["zone"] = m[0].astype(int)
     df["grossissement"] = "x" + m[1]                       # x200, x500, x1500
     df["zone_id"] = df["individu_id"] + "_" + df["piece"] + "_z" + df["zone"].astype(str).str.zfill(2)
-    for c in TAXO:                                         # « Inconnu » -> valeur manquante
+    for c in TAXO:
         if c not in df:
             df[c] = np.nan
+    df = apply_corrections(df)
+    for c in TAXO:                                         # « Inconnu » -> valeur manquante
         df[c] = df[c].replace("Inconnu", np.nan)
     df["cache_path"] = [str(CACHE / s / ind / (Path(n).stem + ".png"))
                         for s, ind, n in zip(df["split"], df["individu_id"], df["nom_image"])]

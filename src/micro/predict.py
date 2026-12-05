@@ -102,8 +102,6 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(lignes).to_csv(out, index=False)
     print(f"\n✅ Prédictions → {out}")
-    print("ℹ️  Vérification : lot20_ind3 est étiqueté Gasteropode > Trochida (> Monodonta) "
-          "dans le jeu macro d'entraînement.")
 
 
 if __name__ == "__main__":
