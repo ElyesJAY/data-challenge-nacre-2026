@@ -15,6 +15,10 @@ OUTPUT_CSV = PROJECT / "data" / "macro_validation.csv"
 
 TOP_THREE = [50.0, 40.0, 30.0]
 TOP_FIVE = [50.0, 40.0, 30.0, 0.0, 60.0]
+TOP_SIX = [50.0, 40.0, 30.0, 0.0, 60.0, 20.0]
+TOP_SEVEN = [50.0, 40.0, 30.0, 0.0, 60.0, 20.0, 10.0]
+TOP_EIGHT = [50.0, 40.0, 30.0, 0.0, 60.0, 20.0, 10.0, 90.0]
+TOP_NINE = [50.0, 40.0, 30.0, 0.0, 60.0, 20.0, 10.0, 90.0, 70.0]
 
 
 def circular_features(degrees):
@@ -113,6 +117,10 @@ def main():
         "10_angles": all_angles,
         "top_3": TOP_THREE,
         "top_5": TOP_FIVE,
+        "top_6": TOP_SIX,
+        "top_7": TOP_SEVEN,
+        "top_8": TOP_EIGHT,
+        "top_9": TOP_NINE,
     }
 
     results = []
