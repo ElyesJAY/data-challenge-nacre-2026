@@ -20,14 +20,20 @@ def fusionne_individus(vectors, metadata):
     records = []
     individuals = []
 
-    for (jeu, individu), indices in metadata.groupby(["jeu", "individu"]).groups.items():
+    groups = sorted(
+        metadata.groupby(["jeu", "individu"]).groups.items(),
+        key=lambda item: (item[0][0] != "train", item[0][1]),
+    )
+
+    for (jeu, individu), indices in groups:
         position = np.array(list(indices), dtype=np.int64)
         individual_vector = vectors[position].mean(axis=0)
-        individual_vector = individual_vector / np.linalg.norm(individual_vector)
+        norm = np.linalg.norm(individual_vector)
+        if norm > 0:
+            individual_vector = individual_vector / norm
 
         row = metadata.loc[position[0]]
         individuals.append(individual_vector)
-
         records.append({
             "jeu": jeu,
             "individu": int(individu),
@@ -88,6 +94,57 @@ def validate_individuals():
     print("\nRésultats :", OUTPUT_CSV)
 
 
+def predict_individual_6():
+    vectors = np.load(VECTOR_DIR / "dinov2_individus.npy")
+    individuals = pd.read_csv(INDIVIDUAL_CSV)
+
+    train = individuals[individuals["jeu"] == "train"].copy()
+    test = individuals[individuals["jeu"] == "test"].copy()
+
+    if train.empty or test.empty:
+        raise ValueError("Les individus d'entraînement ou de test sont absents")
+
+    train_indices = train.index.to_list()
+    train_matrix = vectors[train_indices]
+    test_vector = vectors[test.index[0]].reshape(1, -1)
+
+    scaler = StandardScaler()
+    train_scaled = scaler.fit_transform(train_matrix)
+    test_scaled = scaler.transform(test_vector)
+
+    model = LogisticRegression(max_iter=2000, random_state=42)
+    model.fit(train_scaled, train["classe"].tolist())
+
+    probabilities = model.predict_proba(test_scaled)[0]
+    logistic_prediction = model.classes_[np.argmax(probabilities)]
+
+    centroids = {}
+    for classe in train["classe"].unique():
+        rows = train[train["classe"] == classe]
+        centroids[classe] = vectors[rows.index.to_list()].mean(axis=0)
+
+    distances = {
+        classe: float(np.linalg.norm(test_vector[0] - centroid))
+        for classe, centroid in centroids.items()
+    }
+
+    result = pd.DataFrame([{
+        "individu": int(test.iloc[0]["individu"]),
+        "nombre_vecteurs": int(test.iloc[0]["nombre_vecteurs"]),
+        "prediction_logistique": logistic_prediction,
+        **{f"proba_{classe}": float(probabilities[i]) for i, classe in enumerate(model.classes_)},
+        "prediction_centroide": min(distances, key=distances.get),
+        **{f"distance_{classe}": distance for classe, distance in distances.items()},
+    }])
+
+    output = PROJECT / "data" / "macro_dinov2_prediction_individu6.csv"
+    result.to_csv(output, index=False)
+
+    print("\nPrédiction finale de l'individu 6 :")
+    print(result.to_string(index=False))
+    print("Fichier :", output)
+
+
 def main():
     vectors = np.load(VECTORS)
     metadata = pd.read_csv(METADATA)
@@ -97,6 +154,7 @@ def main():
 
     fusionne_individus(vectors, metadata)
     validate_individuals()
+    predict_individual_6()
 
 
 if __name__ == "__main__":
