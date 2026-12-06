@@ -1,6 +1,6 @@
 """Étape 0 du pipeline macro : cache réduit des TIFF originaux + statistiques pleine résolution.
 
-Pourquoi ce script (remplace l'ancien prepare_macro.py, supprimé — historique git, commit 1b98efd) :
+Ce que fait ce script :
 - conserve le rapport d'aspect (8288x5520 -> 1036x690, facteur 8, moyenne par blocs) ;
 - stocke en PNG 8 bits sans perte (pas de recompression JPEG) ;
 - mesure sur l'image PLEINE résolution la part de pixels écrêtés / bouchés par canal ;

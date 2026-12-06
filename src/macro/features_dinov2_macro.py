@@ -1,12 +1,12 @@
-"""Étape 4b : embeddings DINOv2 (ViT-S/14, gelé) sur des IMAGETTES prises DANS le masque de nacre.
+"""Embeddings DINOv2 (ViT-S/14, gelé) sur des IMAGETTES prises DANS le masque de nacre.
 
-Différences avec l'ancien extract_dinov2.py (supprimé ; image entière 512x512 déformée, fond inclus) :
+Choix (plutôt que l'image entière redimensionnée, déformée et fond inclus) :
 - source = radiance fusionnée (HDR calibrée), tone-mapping identique pour toutes les images
   (normalisation par le 99e percentile du masque, gamma 1/2.2) ;
 - imagettes 64x64 px (cache 1036x690) couvrant >= 60 % de nacre, redimensionnées en 224 ;
 - au plus MAX_PATCHES imagettes par individu x angle (tirage fixe) pour équilibrer les individus.
 Chaque imagette garde (individu, angle, bloc spatial) : on n'agrège PAS ici, pour pouvoir
-moyenner proprement au niveau individu dans la validation (Phase 5).
+moyenner proprement au niveau individu dans la validation (classify_macro).
 
 Exécution :  python -m src.macro.features_dinov2_macro      (~2-4 min sur CPU)
 Sortie    :  features/macro_dinov2_patches.npz  (X: n x 384, meta: individu, angle, bloc, y, x)

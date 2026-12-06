@@ -1,12 +1,12 @@
-"""Phase 7 : prédiction macro pour l'individu du jury (lot20_ind6).
+"""Prédiction macro pour l'individu du jury (lot20_ind6).
 
 Règle : TOUT paramètre est appris sur ind1-5 (calibration, balance des blancs de référence,
 standardisation, sélection, ACP, modèles). ind6 est seulement transformé puis comparé.
 
 A. Ressemblance par famille : distance d'ind6 à chaque individu connu (standardisation apprise sur
    les blocs d'ind1-5 ; cosinus pour DINOv2) + vote des 4 blocs d'ind6 (centroïde le plus proche,
-   méthode validée à 70 % en Phase 6 pour reconnaître un individu, hasard 20 %).
-B. Classe indicative : les 36 configurations de la Phase 5, entraînées sur ind1-5, appliquées à ind6.
+   méthode validée à 70 % dans angles_macro pour reconnaître un individu, hasard 20 %).
+B. Classe indicative : les 36 configurations de classify_macro, entraînées sur ind1-5, appliquées à ind6.
    On rapporte la DISTRIBUTION des réponses (pas la "meilleure" configuration : biais de sélection).
    Rappel : en validation, ces configurations ne font pas mieux que le hasard.
 C. Contrôle de domaine : ind6 est-il plus éloigné de tous les individus connus que ceux-ci ne le
@@ -39,7 +39,7 @@ from src.macro.tables_macro import TAXO, all_tables  # noqa: E402
 TRAIN = [1, 2, 3, 4, 5]
 TEST = 6
 BLOCS = ["b0", "b1", "b2", "b3"]
-FAMILLES = ["signature", "angulaire", "dinov2"]   # texture écartée : bruit (Phase 4)
+FAMILLES = ["signature", "angulaire", "dinov2"]   # texture écartée : bruit (analyse_features_macro)
 RES = config.RESULTS_DIR
 FIG = RES / "figures" / "macro"
 NOMS = {1: "ind1 Bivalve·Ostreida", 2: "ind2 Bivalve·Anomia", 3: "ind3 Gast.·Trochida·Monodonta",

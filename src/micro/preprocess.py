@@ -27,7 +27,7 @@ CACHE = config.CACHE_DIR / "micro"
 TAXO = ["classe", "ordre", "famille", "genre", "espece"]
 ZONE_RE = re.compile(r"_(\d+)_200x(\d+)\.tif$", re.IGNORECASE)
 
-# Correction confirmée par les organisateurs (Discord, 05/12) : les images micro de
+# Correction confirmée par les organisateurs (05/12) : les images micro de
 # lot20_ind3 font partie de l'ENTRAÎNEMENT, mais elles ne figurent que dans le CSV jury
 # (sans étiquette). On les passe en entraînement avec la taxonomie de ses lignes macro
 # du CSV d'entraînement (Gasteropode > Trochida > Trochidae > Monodonta).

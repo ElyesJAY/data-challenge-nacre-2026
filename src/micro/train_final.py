@@ -9,7 +9,7 @@ Niveaux :
   classe, ordre, genre : catégories validées par lot (>= 3 coquillages, >= 2 lots)
   espece               : EXPLORATOIRE (chaque espèce n'existe que dans un lot)
 
-Sorties (petits fichiers, suivis par Git) :
+Sorties :
   models/micro/micro_model.joblib       classifieurs + taxonomie + réglages
   models/micro/micro_references.joblib  fiche moyenne de chaque coquillage de référence
                                          (pour afficher « les coquillages les plus proches »)

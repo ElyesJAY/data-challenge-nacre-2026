@@ -1,6 +1,6 @@
 """Construit les tables de caractéristiques (une ligne par individu x bloc) par famille.
 
-Utilisé par l'analyse des caractéristiques (Phase 4) et la classification (Phase 5).
+Utilisé par l'analyse des caractéristiques (analyse_features_macro) et la classification (classify_macro).
 Les blocs ('b0'..'b3') sont 4 zones spatiales d'une même coquille ; 'tout' = masque entier.
 
 Familles :
@@ -58,10 +58,10 @@ def patch_coverage(meta: pd.DataFrame, patch: int = 64) -> np.ndarray:
 
 
 def dinov2_table(angles: list[int] | None = None, couverture_min: float | None = DINO_COUV_MIN) -> pd.DataFrame:
-    """Audit : avec les imagettes à 60 % de nacre, la 1re composante ACP corrélait à 0.71 avec la part
+    """Contrôle : avec les imagettes à 60 % de nacre, la 1re composante ACP corrélait à 0.71 avec la part
     de nacre (DINOv2 « voyait » le bord noir du masque, surtout pour ind3/ind4, petites coquilles).
     On ne garde que les imagettes à >= DINO_COUV_MIN de nacre. Conséquence : ind4 n'a plus qu'UNE
-    position d'imagette (bloc b3) -> DINOv2 décrit très mal ind4, à dire au jury."""
+    position d'imagette (bloc b3) -> DINOv2 décrit très mal ind4 (limite)."""
     z = np.load(F / "macro_dinov2_patches.npz", allow_pickle=True)
     meta = pd.DataFrame({k: z[k] for k in ["individu", "angle", "bloc", "y", "x"]})
     X = z["X"]

@@ -2,7 +2,7 @@
 
 Modèle physique (pipeline darktable : balance des blancs -> exposition -> filmic -> sRGB 8 bits) :
     Z_c = f_c( wb_c * E_c * t / N^2 )        pour chaque canal c
-f_c est la MÊME pour toutes les images (paramètres exposition/filmic identiques, vérifié en Phase 1).
+f_c est la MÊME pour toutes les images (paramètres exposition/filmic identiques sur toutes les images).
 On estime g_c = ln f_c^-1 par moindres carrés pondérés, conjointement sur toutes les séries
 (individu x angle) : pour un pixel p d'une série et une pose j :
     g_c(Z_pj) = ln E_p + ln(t_j / N_j^2) + ln wb_cj

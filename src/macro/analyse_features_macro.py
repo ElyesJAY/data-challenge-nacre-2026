@@ -1,4 +1,4 @@
-"""Phase 4 (fin) : qualité des caractéristiques SANS étiquettes.
+"""Qualité des caractéristiques macro, SANS étiquettes.
 
 1. Stabilité : pour chaque variable, rapport  variance ENTRE individus / variance DANS un individu
    (entre ses 4 blocs spatiaux), calculé sur les 5 individus d'entraînement seulement.

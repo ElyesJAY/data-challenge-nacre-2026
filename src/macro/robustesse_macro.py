@@ -1,4 +1,4 @@
-"""Audit : robustesse de la classification (Phase 5) et de la prédiction d'ind6 (Phase 7).
+"""Robustesse de la classification macro (classify_macro) et de la prédiction d'ind6 (predict_macro).
 
 Scénarios comparés (mêmes modèles, mêmes hyperparamètres fixes, rien n'est ajusté sur ind6) :
   - reference : 10 angles (0-90°), imagettes DINOv2 à >= 90 % de nacre ;

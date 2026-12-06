@@ -1,6 +1,6 @@
-"""Phase 6 : quels angles (et quels temps de pose) garder ? — sans étiquette taxonomique, ind1-5 seulement.
+"""Quels angles (et quels temps de pose) garder ? — sans étiquette taxonomique, ind1-5 seulement.
 
-Pourquoi pas la précision Bivalve/Gastéropode ? Elle est au niveau du hasard (Phase 5) : choisir des
+Pourquoi pas la précision Bivalve/Gastéropode ? Elle est au niveau du hasard (classify_macro) : choisir des
 angles avec elle reviendrait à choisir du bruit. On utilise une tâche intermédiaire mesurable :
 
 A. RECONNAISSANCE DE L'INDIVIDU : un bloc spatial (4 par coquille) est-il attribué à la bonne coquille
@@ -132,9 +132,9 @@ def analyse_subsets(px: dict):
             for s in cands:
                 inner = [reid_accuracy(feats[s], [x for x in inner_blocks if x != ib], [ib]) for ib in inner_blocks]
                 scores.append(np.nanmean(inner))
-            # Audit : le score interne est grossier (pas de 1/15) -> souvent 3 à 13 sous-ensembles
-            # ex aequo. np.argmax prenait le 1er dans l'ordre lexicographique, donc favorisait 0°.
-            # On évalue TOUS les ex aequo et on moyenne : espérance d'un départage au hasard.
+            # Le score interne est grossier (pas de 1/15) -> souvent 3 à 13 sous-ensembles ex aequo.
+            # Prendre le premier favoriserait 0° (ordre lexicographique) : on évalue TOUS les ex aequo
+            # et on moyenne (espérance d'un départage au hasard).
             scores = np.array(scores)
             tied = [cands[i] for i in np.flatnonzero(scores >= np.nanmax(scores) - 1e-12)]
             accs = [reid_accuracy(feats[s], inner_blocks, [outer]) for s in tied]

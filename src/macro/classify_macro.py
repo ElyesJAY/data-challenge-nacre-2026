@@ -1,4 +1,4 @@
-"""Phase 5 : classification macro au niveau CLASSE (Bivalve / Gastéropode) — validation par individu.
+"""Classification macro au niveau CLASSE (Bivalve / Gastéropode) — validation par individu.
 
 Protocole (fixé avant de regarder les résultats) :
 - Leave-One-Individual-Out sur ind1..ind5 (ind6 n'intervient pas ici).

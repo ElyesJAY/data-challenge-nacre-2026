@@ -128,7 +128,7 @@ def main() -> None:
             a = lnEs[j].mean(-1).ravel()[idx]
             b = lnEs[j + 1].mean(-1).ravel()[idx]
             pairs_after.append(np.column_stack([a, b]))
-            # même chose avec l'hypothèse sRGB (sans ouverture ni WB, comme l'ancien code)
+            # même chose avec l'hypothèse sRGB (sans ouverture ni balance des blancs), pour comparaison
             r0, r1 = g.iloc[j], g.iloc[j + 1]
             za, zb = imgs[j].reshape(-1, 3)[idx].astype(int), imgs[j + 1].reshape(-1, 3)[idx].astype(int)
             a0 = np.log(np.exp(base[0][za]).mean(1)) - np.log(r0["t"])

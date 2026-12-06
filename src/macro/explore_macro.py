@@ -1,11 +1,11 @@
-"""Phase 2 : exploration chiffrée des données macro (après cache_macro et masks_macro).
+"""Exploration chiffrée des données macro (après cache_macro et masks_macro).
 
 Figures produites dans results/figures/macro/ :
   explo_inventaire.png        images par individu x angle, plage de temps de pose, ouverture
   explo_balance_blancs.png    balance des blancs automatique (R/B) par image
   explo_linearite.png         test de linéarité : la correction /(t/N²) rend-elle 2 poses égales ?
   explo_couleurs_masque.png   distributions CIELAB (L*, a*, b*) DANS le masque de nacre
-  explo_courbes_brutes.png    luminance nacre vs angle (aperçu ; signatures propres en Phase 4)
+  explo_courbes_brutes.png    luminance nacre vs angle (aperçu ; signatures propres dans features_macro)
 
 Exécution :  python -m src.macro.explore_macro
 """

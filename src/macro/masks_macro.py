@@ -39,7 +39,7 @@ SEUIL_LOG = 1.2          # log10(radiance max) : unique, commun à tous les indi
 MIN_COMPONENT = 0.002    # composantes < 0.2 % de l'image supprimées
 EROSION_PX = 4           # on retire le liseré du bord (pixels mélangés nacre/fond)
 SUPPORT_MARGE_PX = 12    # marge de sécurité autour du support plan
-INDIVIDUS_AVEC_SUPPORT = {4}   # constaté visuellement (Phase 2), pas lié à la classe
+INDIVIDUS_AVEC_SUPPORT = {4}   # constaté visuellement (explore_macro), pas lié à la classe
 
 
 def linearize(a: np.ndarray) -> np.ndarray:
@@ -124,7 +124,7 @@ def main() -> None:
         mask = clean(bright & ~support)
         cv2.imwrite(str(CACHE / f"mask_ind{individu}.png"), mask.astype(np.uint8) * 255)
 
-        old_frame = bright.mean()  # proxy de ce que l'ancien pipeline mélangeait (fond lumineux inclus)
+        old_frame = bright.mean()  # moyenne sur tout le cadre, fond lumineux inclus (comparaison)
         summary.append({
             "individu": individu,
             "part_nacre_dans_cadre": float(mask.mean()),

@@ -23,7 +23,7 @@ Exemples :
 Sorties :
   results/micro_resultats.csv          une ligne par (expérience, niveau) — scores agrégés
   results/figures/micro_cm_*.png       matrices de confusion
-  cache/micro/predictions/*.csv        prédictions par coquillage (ignoré par Git)
+  cache/micro/predictions/*.csv        prédictions par coquillage (local)
 """
 import argparse
 import warnings

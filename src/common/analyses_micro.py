@@ -1,16 +1,16 @@
-"""Analyses complémentaires du micro, demandées par l'audit (réserves 1, 2, 4) et par l'interface.
+"""Analyses de fiabilité du micro : intervalles de confiance, test de permutation, seuil, grossissements.
 
 Tout est calculé en VALIDATION PAR LOT CACHÉ sur l'entraînement : le jury ne sert à rien ajuster.
 Les seules lignes « jury » sont des prédictions du modèle final (inférence seule).
 
-Sorties (petits CSV, sans nom de fichier image : versionnables)
+Sorties
   results/micro_cv_predictions.csv   une ligne par (grossissement, niveau, coquillage) : vrai, prédit, confiance, P(Bivalve)
   results/micro_scores.csv           scores par (grossissement, niveau) : bien classés, balanced acc,
                                      IC95 bootstrap PAR LOT (13 unités indépendantes, pas 28)
   results/micro_seuil.csv            validation a posteriori du seuil 0,65 : réussite au-dessus / en dessous
   results/micro_permutation.csv      test de permutation PAR LOT (classe), 28 coquillages
   results/micro_voisins_jury.csv     3 coquillages d'entraînement les plus proches de chaque coquillage du jury
-Sorties locales (ignorées par Git, contiennent les chemins d'images)
+Sortie pour le dashboard
   cache/dashboard/micro_jury_images.csv   probabilités image par image pour les coquillages du jury
 
     python -m src.common.analyses_micro            # ~3 min (permutations en parallèle)
