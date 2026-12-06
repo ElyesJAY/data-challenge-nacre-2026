@@ -1,9 +1,6 @@
-"""Dashboard du Data Challenge Nacre 2026 — point d'entrée.
+"""MEG APP : identifier l'origine biologique d'une nacre à partir de photos microscope.
 
     streamlit run app/dashboard.py
-
-Ordre de démo conseillé : Synthèse → Iridescence → Données & qualité → Microstructure →
-Macro → Fusion & verdict → Fiche d'analyse → Démo → Limites & impact.
 """
 import sys
 from pathlib import Path
@@ -14,41 +11,27 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-import app.lib.theme  # noqa: E402,F401  (enregistre le gabarit Plotly)
+import app.lib.theme  # noqa: E402,F401
+from app.lib.ui import style  # noqa: E402
 
-st.set_page_config(page_title="Nacre — identification non invasive", page_icon="🐚", layout="wide")
+A = ROOT / "app" / "assets"
+st.set_page_config(page_title="MEG APP", page_icon=str(A / "icone.svg"), layout="wide")
+st.logo(str(A / "logo.svg"), size="large")
+style()
 
 V = ROOT / "app" / "views"
 pages = {
-    "Vue d'ensemble": [
-        st.Page(V / "synthese.py", title="Synthèse", icon="🏠", default=True),
-        st.Page(V / "lexique.py", title="Lexique", icon="📖"),
+    "": [
+        st.Page(V / "accueil.py", title="Accueil", icon=":material/home:", default=True),
+        st.Page(V / "application.py", title="Application", icon=":material/biotech:"),
+        st.Page(V / "resultats.py", title="Résultats", icon=":material/insights:"),
     ],
-    "Données": [
-        st.Page(V / "donnees.py", title="Données & qualité", icon="🧹"),
-    ],
-    "Analyses": [
-        st.Page(V / "iridescence.py", title="Iridescence (macro)", icon="🌈"),
-        st.Page(V / "microstructure.py", title="Microstructure (micro)", icon="🔬"),
-        st.Page(V / "macro.py", title="Macro : ce qu'elle prouve", icon="📐"),
-    ],
-    "Résultats": [
-        st.Page(V / "fusion.py", title="Fusion & verdict", icon="⚖️"),
-        st.Page(V / "fiche.py", title="Fiche d'analyse", icon="🧾"),
-        st.Page(V / "demo.py", title="Analyser des photos", icon="📤"),
-    ],
-    "Bilan": [
-        st.Page(V / "bilan.py", title="Limites, protocole & impact", icon="🌱"),
+    "À propos": [
+        st.Page(V / "comment.py", title="Comment ça marche", icon=":material/settings_suggest:"),
+        st.Page(V / "lire.py", title="Lire les résultats", icon=":material/menu_book:"),
+        st.Page(V / "protocole.py", title="Bien photographier", icon=":material/photo_camera:"),
+        st.Page(V / "lexique.py", title="Lexique", icon=":material/translate:"),
     ],
 }
 
-with st.sidebar:
-    st.markdown("### 🐚 Nacre 2026")
-    st.caption("Identifier l'origine biologique de la nacre à partir d'imagerie non invasive.")
-    st.caption("Un mot technique inconnu ? Voir 📖 **Lexique**.")
-
-st.navigation(pages).run()
-
-with st.sidebar:
-    st.divider()
-    st.caption("Règle suivie partout : les coquillages du jury n'ont servi à ajuster aucune étape.")
+st.navigation(pages, position="top").run()

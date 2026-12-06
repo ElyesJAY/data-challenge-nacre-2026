@@ -17,19 +17,21 @@ Principe : **le micro identifie ; le macro décrit, compare et vérifie.**
 Tous les scores sont mesurés en **cachant un lot entier** (une séance photo) à chaque tour : c'est la situation
 réelle d'un objet nouveau, photographié un autre jour.
 
-## Voir les résultats : le dashboard
+## MEG APP, l'application
 
 ```bash
 streamlit run app/dashboard.py
 ```
 
-| Section | Contenu |
+Pour les restaurateurs et les chercheurs : déposer les photos microscope d'un objet et obtenir une identification
+prudente, avec sa fiabilité.
+
+| Page | Contenu |
 |---|---|
-| Vue d'ensemble | Synthèse (chiffres clés, verdict du jury, réponses aux questions du sujet) et **Lexique** des termes techniques |
-| Données | Inventaire, piège du lot, préparation des photos micro, anomalies et calibration des photos macro |
-| Analyses | Iridescence (macro), Microstructure (micro), ce que le macro prouve et ne prouve pas |
-| Résultats | Fusion et verdict, fiche d'analyse par coquillage, **démo** : déposer des photos et obtenir une identification prudente |
-| Bilan | Limites, protocole de prise de vue allégé, impact environnemental et social, suite du projet |
+| Accueil | Présentation de l'application et tutoriel en 4 étapes |
+| Application | Dépôt des photos (TIFF, PNG, JPEG ; photos brutes du microscope recadrées automatiquement) ou exemple, puis analyse |
+| Résultats | **Résultat** (réponse, fiabilité par niveau, références ressemblantes, fiche à télécharger), **Dashboard** (photos, netteté, position parmi les références), **Histogramme** (vote des photos), **Matrice de confusion** (fiabilité mesurée) |
+| À propos | Comment ça marche, lire les résultats, bien photographier, lexique |
 
 ## Installation
 
@@ -53,9 +55,8 @@ Autre emplacement : variable d'environnement `NACRE_DATA_DIR`.
 ## Reproduire les résultats
 
 ```bash
-python run_micro.py                       # micro : préparation, DINOv2, modèle, prédictions, analyses, fusion (~15 min)
-python run_macro.py                       # macro : calibration, fusion des poses, descripteurs, comparaisons (~6 min)
-python -m src.common.dashboard_macro      # images macro pour le dashboard
+python run_micro.py   # micro : préparation, DINOv2, modèle, prédictions, analyses, fusion (~15 min)
+python run_macro.py   # macro : calibration, fusion des poses, descripteurs, comparaisons (~6 min)
 ```
 
 `run_micro.py --liste` affiche les étapes ; `--depuis <étape>` reprend à une étape.
@@ -69,8 +70,8 @@ run_micro.py            chaîne micro complète
 run_macro.py            chaîne macro complète
 src/micro/              préparation des photos, DINOv2, validation par lot, modèle final, prédiction
 src/macro/              calibration, fusion des poses, masques de nacre, descripteurs, comparaisons
-src/common/             analyses de fiabilité micro, fusion macro + micro, mesure d'énergie, images du dashboard
-app/                    dashboard Streamlit
+src/common/             analyses de fiabilité micro, fusion macro + micro, mesure d'énergie
+app/                    application MEG APP (Streamlit)
 models/micro/           modèle micro final
 predictions/            prédictions micro des coquillages du jury
 results/                tableaux de résultats (CSV) et figures

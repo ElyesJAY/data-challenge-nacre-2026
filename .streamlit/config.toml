@@ -1,9 +1,25 @@
 [theme]
 base = "light"
-primaryColor = "#257de0"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f5f7fa"
-textColor = "#191919"
+primaryColor = "#1f6f8b"
+backgroundColor = "#fbfaf7"
+secondaryBackgroundColor = "#f1eff5"
+textColor = "#1b2b3a"
+linkColor = "#1f6f8b"
+borderColor = "#e4e0ea"
+font = "sans-serif"
+headingFont = "serif"
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseRadius = "0.75rem"
+buttonRadius = "full"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#f1eff5"
+greenColor = "#0f8a5f"
+yellowColor = "#c98a00"
+redColor = "#c4393b"
+blueColor = "#1f6f8b"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 headless = true
