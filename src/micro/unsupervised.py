@@ -55,7 +55,10 @@ def fiches_par_coquillage():
     F = np.stack([X[i].mean(0) for i in meta["idx"]])
     meta = meta.drop(columns="idx")
     meta["lot"] = meta["lot"].map(lambda l: f"lot{int(l):02d}")
-    return meta, StandardScaler().fit_transform(F)   # mêmes échelles pour tous les nombres
+
+    # Règle « le jury n'ajuste rien » : l'échelle est apprise sur l'entraînement seulement, puis appliquée telle quelle aux coquillages du jury.
+    tr = (meta["split"] == "train").values
+    return meta, StandardScaler().fit(F[tr]).transform(F)
 
 
 # ----------------------------------------------------------------- 1. clustering
@@ -97,8 +100,13 @@ def plus_proches_voisins(meta, F):
 # ----------------------------------------------------------------- 3. figures
 def carte_umap(meta, F):
     import umap
-    xy = umap.UMAP(n_neighbors=8, min_dist=0.3, random_state=SEED).fit_transform(F)
+    # Carte apprise sur l'entraînement seulement, le jury y est PROJETÉ
+    tr_mask = (meta["split"] == "train").values
+    reducer = umap.UMAP(n_neighbors=8, min_dist=0.3, random_state=SEED).fit(F[tr_mask])
+    xy = reducer.transform(F)
+    xy[tr_mask] = reducer.embedding_
     meta = meta.assign(x=xy[:, 0], y=xy[:, 1])
+    meta.to_csv(config.RESULTS_DIR / "micro_umap.csv", index=False)
     tr, te = meta[meta.split == "train"], meta[meta.split == "test"]
 
     # ordre : 4 couleurs pour les 4 ordres principaux, gris pour les ordres à 1 coquillage
