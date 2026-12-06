@@ -1,0 +1,13 @@
+individu_id,rang,voisin,similarite_cosinus,classe,ordre,genre
+lot06_ind1,1,lot18_ind1,0.9897,Gasteropode,Lepetellida,Haliotis
+lot06_ind1,2,lot17_ind1,0.9635,Gasteropode,Lepetellida,Haliotis
+lot06_ind1,3,lot03_ind1,0.9568,Gasteropode,Lepetellida,Haliotis
+lot14_ind1,1,lot04_ind1,0.9604,Bivalve,Pteriida,Pinctada
+lot14_ind1,2,lot09_ind4,0.9531,Bivalve,Pteriida,Pinctada
+lot14_ind1,3,lot09_ind1,0.9437,Bivalve,Pteriida,Pinctada
+lot16_ind1,1,lot04_ind1,0.982,Bivalve,Pteriida,Pinctada
+lot16_ind1,2,lot04_ind4,0.9597,Bivalve,Pteriida,Pinctada
+lot16_ind1,3,lot04_ind2,0.956,Bivalve,Pteriida,Pinctada
+lot20_ind6,1,lot20_ind5,0.974,Gasteropode,Lepetellida,Haliotis
+lot20_ind6,2,lot13_ind1,0.9434,Gasteropode,Lepetellida,Haliotis
+lot20_ind6,3,lot20_ind1,0.9406,Bivalve,Ostreida,

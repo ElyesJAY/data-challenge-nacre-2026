@@ -1,0 +1,4 @@
+niveau,seuil,n,n_au_dessus,reussite_au_dessus,n_en_dessous,reussite_en_dessous,erreurs_sures_d_elles
+classe,0.65,28,23,1.0,5,0.8,
+ordre,0.65,20,14,0.786,6,0.667,"lot04_ind3, lot20_ind3, lot20_ind4"
+genre,0.65,13,10,1.0,3,0.667,
