@@ -5,7 +5,41 @@ Data Challenge IA Pau 2026, sujet porté par le laboratoire ETIS et l'Institut N
 
 ---
 
-## 1. Le sujet
+## 1. Installation et lancement
+
+**1. Environnement Python**
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**2. Données** (confidentielles, non incluses dans ce dépôt) : les placer à la racine du projet ainsi :
+
+```
+DataChallenge_Nacre/
+├── dataset_etudiants/     micro/, macro/, dataset_nacre_train.csv
+└── dataset_jury/          micro/, macro/, dataset_nacre_test.csv
+data/macro_original/macro/<lot20_indk>/      TIFF macro d'origine (pipeline macro)
+```
+
+Autre emplacement : variable d'environnement `NACRE_DATA_DIR`.
+
+**3. Lancement**
+
+```bash
+python run_micro.py              # préparation, DINOv2, évaluation, modèle final, prédictions, analyses
+python run_macro.py              # cache, masques, calibration, fusion HDR, descripteurs, comparaisons
+streamlit run app/dashboard.py   # application MEG APP
+```
+
+`run_micro.py --liste` et `run_macro.py --liste` affichent les étapes ; `--depuis <étape>` reprend à une étape.
+Le modèle DINOv2 est téléchargé automatiquement par `torch.hub` au premier lancement.
+Les sorties intermédiaires (`cache/`, `features/`) sont régénérées par les chaînes et ne sont pas versionnées.
+
+---
+
+## 2. Le sujet
 
 La nacre tapisse l'intérieur de la coquille de certains mollusques. Elle est faite de tablettes microscopiques
 de carbonate de calcium, dont l'organisation diffère entre gastéropodes et bivalves et produit l'irisation.
@@ -26,7 +60,7 @@ Questions guides du sujet :
 À terme, le projet vise un protocole d'identification non invasif et un outil d'aide à la classification
 adaptés aux ateliers de restauration.
 
-## 2. Les données
+## 3. Les données
 
 > Les données sont confidentielles et **ne sont pas incluses dans ce dépôt** (voir `.gitignore`).
 
@@ -63,18 +97,9 @@ Chaque ligne du CSV donne la **taxonomie** (classe › ordre › famille › gen
 n'est pas sûr), l'**identité** (lot, individu, pièce), le **chemin** de l'image et les **conditions de prise de vue**
 (grossissement ; angle, temps de pose et ouverture pour le macro).
 
-Emplacement attendu :
+L'emplacement attendu des données est donné en section 1.
 
-```
-DataChallenge_Nacre/
-├── dataset_etudiants/     micro/, macro/, dataset_nacre_train.csv
-└── dataset_jury/          micro/, macro/, dataset_nacre_test.csv
-data/macro_original/macro/<lot20_indk>/      TIFF macro d'origine (pipeline macro)
-```
-
-Autre emplacement : variable d'environnement `NACRE_DATA_DIR`.
-
-## 3. Architecture
+## 4. Architecture
 
 ### Vue d'ensemble
 
@@ -99,8 +124,6 @@ Trois chaînes indépendantes, un point d'entrée par chaîne :
 | `python run_micro.py` | chaîne micro complète, avec mesure énergétique de chaque étape |
 | `python run_macro.py` | chaîne macro complète |
 | `streamlit run app/dashboard.py` | application MEG APP |
-
-`run_micro.py --liste` et `run_macro.py --liste` affichent les étapes ; `--depuis <étape>` reprend à une étape.
 
 ### Arborescence
 
@@ -254,7 +277,7 @@ flowchart TD
 | `lib/data.py` | Chargement mis en cache des fichiers ; une page indique ce qui manque au lieu de planter |
 | `lib/theme.py`, `lib/ui.py` | Charte graphique et composants communs |
 
-## 4. Choix techniques
+## 5. Choix techniques
 
 **Valider sur des séances jamais vues.** Les photos d'un même lot partagent la date incrustée, une teinte et un
 niveau de netteté : un modèle peut apprendre la séance au lieu de la nacre. Toute l'évaluation micro se fait donc
@@ -316,24 +339,6 @@ classifieur est défini une seule fois (`classifier.py`), les chemins une seule 
 
 **Sobriété mesurée.** Chaque étape de la chaîne micro est mesurée par CodeCarbon (`results/energie.csv`) ;
 la partie lourde (DINOv2) est calculée une fois et relue depuis le cache.
-
-## 5. Installation et reproduction
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Placer les données comme indiqué en section 2, puis :
-
-```bash
-python run_micro.py              # préparation, DINOv2, évaluation, modèle final, prédictions, analyses
-python run_macro.py              # cache, masques, calibration, fusion HDR, descripteurs, comparaisons
-streamlit run app/dashboard.py   # application
-```
-
-Le modèle DINOv2 est téléchargé automatiquement par `torch.hub` au premier lancement.
-Les sorties intermédiaires (`cache/`, `features/`) sont régénérées par les chaînes et ne sont pas versionnées.
 
 ## 6. Confidentialité
 
