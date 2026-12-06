@@ -20,7 +20,7 @@ import joblib
 import numpy as np
 
 import config
-from src.micro.classifier import make_classifier
+from src.micro.classifier import exporter, make_classifier
 from src.micro.evaluate import LEVELS, eligible_classes, load_features
 
 FEATURES = "vits14_colornorm_patches"
@@ -56,7 +56,7 @@ def main():
         clf = make_classifier().fit(X[mask], df.loc[mask, level].values)
         n_ind = df.loc[mask, "individu_id"].nunique()
         statut = "exploratoire" if level == "espece" else "validé par lot"
-        bundle["niveaux"][level] = {"clf": clf, "classes": classes,
+        bundle["niveaux"][level] = {"params": exporter(clf), "classes": classes,
                                     "n_coquillages": n_ind, "statut": statut}
         print(f"  [{level:7s}] {len(classes)} catégories, {n_ind} coquillages, "
               f"{mask.sum()} images ({statut}) : {classes}")

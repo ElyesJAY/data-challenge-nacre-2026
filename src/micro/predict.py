@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 import config
+from src.micro.classifier import predire_probas
 from src.micro.evaluate import LEVELS, load_features
 
 MODEL = config.MODELS_DIR / "micro" / "micro_model.joblib"
@@ -30,8 +31,8 @@ def probas_par_niveau(bundle, X):
     """Probabilités par image pour chaque niveau -> {niveau: DataFrame (images x catégories)}."""
     out = {}
     for level, info in bundle["niveaux"].items():
-        clf = info["clf"]
-        out[level] = pd.DataFrame(clf.predict_proba(X), columns=clf.classes_)
+        p = info["params"]
+        out[level] = pd.DataFrame(predire_probas(p, X), columns=list(p["classes"]))
     return out
 
 
