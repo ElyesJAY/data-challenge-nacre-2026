@@ -17,6 +17,7 @@ data/
 *.JPG
 *.png
 !results/figures/*.png
+results/figures/micro_cm_*.png
 *.mp4
 
 # Fichiers de description du dataset (où qu'ils soient)
@@ -39,6 +40,9 @@ features/
 *.ckpt
 *.safetensors
 
+# Fiches DINOv2 moyennes des coquillages (dérivées des données, comme features/)
+models/micro/micro_references.joblib
+
 # Mesure énergétique (CodeCarbon)
 emissions.csv
 .codecarbon*
@@ -51,9 +55,6 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# Gradio
-.gradio/
-flagged/
 
 # Secrets
 .env
