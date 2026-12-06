@@ -1,0 +1,14 @@
+date,features,unite,grossissement,cv,niveau,n_categories,n_coquillages,bien_classes,balanced_acc,ic95_bas,ic95_haut,f1_macro,hasard,precision_image
+2026-12-06T05:48:16,vits14_colornorm_patches,image,all,lot,classe,2,28,27,0.967,0.889,1.0,0.964,0.5,0.814
+2026-12-06T05:48:17,vits14_colornorm_patches,image,all,lot,ordre,3,20,15,0.762,0.578,0.926,0.75,0.333,0.736
+2026-12-06T05:48:18,vits14_colornorm_patches,image,all,lot,genre,2,13,12,0.929,0.75,1.0,0.923,0.5,0.859
+2026-12-06T05:52:54,vits14_global,image,all,lot,classe,2,28,26,0.933,0.821,1.0,0.929,0.5,0.79
+2026-12-06T05:52:55,vits14_global,image,all,lot,ordre,3,20,15,0.762,0.578,0.926,0.75,0.333,0.759
+2026-12-06T05:52:56,vits14_global,image,all,lot,genre,2,13,12,0.929,0.75,1.0,0.923,0.5,0.867
+2026-12-06T05:52:57,vits14_gray,image,all,lot,classe,2,28,24,0.862,0.718,0.971,0.857,0.5,0.701
+2026-12-06T05:52:58,vits14_gray,image,all,lot,ordre,3,20,15,0.754,0.555,0.917,0.75,0.333,0.617
+2026-12-06T05:52:59,vits14_gray,image,all,lot,genre,2,13,10,0.786,0.583,0.945,0.764,0.5,0.692
+2026-12-06T05:53:01,vits14_colornorm_patches,image,all,individu,classe,2,28,28,1.0,1.0,1.0,1.0,0.5,0.838
+2026-12-06T05:53:02,vits14_colornorm_patches,image,all,individu,ordre,4,25,21,0.851,0.701,0.975,0.843,0.25,0.719
+2026-12-06T05:53:03,vits14_colornorm_patches,image,all,individu,genre,2,13,13,1.0,1.0,1.0,1.0,0.5,0.914
+2026-12-06T05:53:03,vits14_colornorm_patches,image,all,individu,espece,2,7,7,1.0,1.0,1.0,1.0,0.5,0.71

@@ -1,0 +1,9 @@
+date,partie,etape,duree_s,energie_kwh,co2e_kg,methode
+2026-12-06T05:46:53,micro,preprocess,13.7,0.00011152402388386091,4.621555549747196e-06,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:48:04,micro,features_colornorm_patches,71.7,0.0002938350651402181,1.2176525099410637e-05,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:48:13,micro,train_final,8.9,3.621368697447604e-05,1.5006951882222869e-06,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:48:14,micro,predict,1.2,4.745981965887263e-06,1.9667349266636817e-07,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:48:18,micro,evaluate,3.2,1.3121910283015669e-05,5.437719621281693e-07,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:48:46,micro,analyses_micro,28.5,0.0002947065639527646,1.2212640010202564e-05,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:48:54,micro,unsupervised,8.1,3.423415643692184e-05,1.418663442746041e-06,"CodeCarbon (estimation, mix électrique France)"
+2026-12-06T05:55:14,macro,pipeline_complet,345.8,0.002152264745452072,8.918985105153387e-05,"CodeCarbon (estimation, mix électrique France)"

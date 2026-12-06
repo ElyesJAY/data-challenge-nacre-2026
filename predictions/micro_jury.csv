@@ -1,0 +1,5 @@
+individu_id,n_images,identification,classe_prediction,classe_confiance,classe_statut,ordre_prediction,ordre_confiance,ordre_statut,genre_prediction,genre_confiance,genre_statut,espece_prediction,espece_confiance,espece_statut
+lot06_ind1,45,Gasteropode > Lepetellida > Haliotis (espece non couvert),Gasteropode,0.985,ok,Lepetellida,0.971,ok,Haliotis,0.998,ok,,,non couvert
+lot14_ind1,90,Bivalve > Pteriida > Pinctada > Pinctada maxima,Bivalve,0.87,ok,Pteriida,0.876,ok,Pinctada,0.924,ok,Pinctada maxima,0.712,ok
+lot16_ind1,93,Bivalve > Pteriida > Pinctada > Pinctada maxima,Bivalve,0.837,ok,Pteriida,0.797,ok,Pinctada,0.918,ok,Pinctada maxima,0.762,ok
+lot20_ind6,15,indéterminé (classe incertain),Bivalve,0.546,incertain,,,—,,,—,,,—
