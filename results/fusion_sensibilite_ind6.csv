@@ -1,0 +1,5 @@
+grossissement,n_images,p_bivalve_moyenne,images_votant_gasteropode,validation_bien_classes,validation_balanced_acc
+x200,5,0.165,4,28/28,1.0
+x500,5,0.669,1,24/28,0.867
+x1500,5,0.805,1,23/28,0.828
+all,15,0.546,6,27/28,0.967

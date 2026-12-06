@@ -1,0 +1,5 @@
+individu_id,etat,reponse,detail,p_bivalve_micro,seuil,espece_exploratoire,indice_macro,n_images_micro
+lot06_ind1,Identifié,Gasteropode > Lepetellida > Haliotis,Classe : Gasteropode (0.98) | Ordre : Lepetellida (0.97) | Genre : Haliotis (1.00),0.015,0.65,,,45
+lot14_ind1,Identifié,Bivalve > Pteriida > Pinctada,Classe : Bivalve (0.87) | Ordre : Pteriida (0.88) | Genre : Pinctada (0.92),0.87,0.65,Pinctada maxima,,90
+lot16_ind1,Identifié,Bivalve > Pteriida > Pinctada,Classe : Bivalve (0.84) | Ordre : Pteriida (0.80) | Genre : Pinctada (0.92),0.837,0.65,Pinctada maxima,,93
+lot20_ind6,Indéterminé,Indéterminé,,0.546,0.65,,Macro : ressemble le plus à lot20_ind5 (Haliotis) en profil angulaire et DINOv2 ; couleur hors domaine ; P(Bivalve) macro médiane 0.31 (non validé),15
